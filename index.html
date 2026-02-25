@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handel Corporation SAS</title>
+    <style>
+      :root {
+        --bg: #060c1d;
+        --bg-soft: #0a1734;
+        --surface: #0e2147;
+        --surface-2: #102a5a;
+        --border: #1f4174;
+        --txt: #eaf3ff;
+        --muted: #a8b9d8;
+        --blue: #59a7ff;
+        --orange: #ff8a2b;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        color: var(--txt);
+        background:
+          radial-gradient(circle at 15% 8%, rgba(84, 145, 255, 0.25), transparent 30%),
+          radial-gradient(circle at 85% 14%, rgba(255, 126, 42, 0.2), transparent 35%),
+          var(--bg);
+        line-height: 1.5;
+      }
+
+      .container { width: min(1180px, 92%); margin: 0 auto; }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 15, 35, 0.93);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 0;
+      }
+      .brand { display: flex; flex-direction: column; gap: 0.15rem; }
+      .brand strong { font-size: 1rem; letter-spacing: .3px; }
+      .brand small { color: var(--muted); }
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem;
+        justify-content: flex-end;
+      }
+      nav a {
+        text-decoration: none;
+        color: #dfeaff;
+        border: 1px solid transparent;
+        padding: .38rem .62rem;
+        border-radius: 999px;
+        font-size: .8rem;
+        font-weight: 600;
+      }
+      nav a:hover { border-color: #2a4f89; background: rgba(40, 91, 166, .25); }
+
+      .hero {
+        padding: 4.2rem 0 3.3rem;
+        border-bottom: 1px solid var(--border);
+        background:
+          linear-gradient(180deg, rgba(10, 24, 55, 0.2), rgba(10, 22, 51, .85)),
+          url('https://images.unsplash.com/photo-1565891741441-64926e441838?q=80&w=2000&auto=format&fit=crop') center/cover;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4.8vw, 4rem);
+        text-transform: uppercase;
+        line-height: 1.05;
+        letter-spacing: .6px;
+      }
+      .hero h1 span { color: var(--blue); }
+      .hero p { max-width: 760px; color: #d3def6; }
+      .tagline {
+        display: inline-block;
+        margin-top: .8rem;
+        background: rgba(255, 138, 43, .12);
+        border: 1px solid rgba(255, 138, 43, .35);
+        color: #ffc183;
+        padding: .45rem .8rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: .88rem;
+      }
+      .btn-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.15rem; }
+      .btn {
+        text-decoration: none;
+        border-radius: .55rem;
+        padding: .72rem 1.05rem;
+        font-weight: 700;
+        font-size: .88rem;
+      }
+      .btn-main { background: linear-gradient(90deg, #ff7a1f, #ff9e42); color: #1f1204; }
+      .btn-alt { border: 1px solid #355f9b; color: #dbe8ff; background: rgba(21, 48, 90, .5); }
+
+      section { padding: 3rem 0; }
+      .section-title {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        font-size: clamp(1.55rem, 2.8vw, 2.55rem);
+      }
+      .section-title span { color: var(--blue); }
+      .section-sub { margin: .4rem 0 1.2rem; color: var(--muted); max-width: 900px; }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(19, 44, 87, .7), rgba(12, 29, 61, .9));
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1rem;
+      }
+
+      .slider-controls { display: flex; justify-content: flex-end; gap: .45rem; margin-bottom: .65rem; }
+      .slider-controls button {
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 999px;
+        border: 1px solid #3a66a6;
+        color: #dce8ff;
+        background: rgba(19, 49, 94, .85);
+        cursor: pointer;
+      }
+      .slides {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(280px, 1fr);
+        gap: .75rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+      }
+      .slide {
+        scroll-snap-align: start;
+        border: 1px solid #244a82;
+        background: linear-gradient(180deg, rgba(17, 42, 82, .93), rgba(9, 24, 52, .95));
+        border-radius: .85rem;
+        padding: .95rem;
+      }
+      .slide h4 { margin: 0 0 .35rem; color: #f6fbff; font-size: 1rem; }
+      .slide p { margin: 0; color: #c8d7f1; font-size: .93rem; }
+
+      .cards-3,
+      .cards-2 {
+        display: grid;
+        gap: .9rem;
+      }
+      .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card {
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(14, 36, 74, .95), rgba(10, 22, 46, .95));
+        border-radius: .9rem;
+        padding: 1rem;
+      }
+      .card h3,
+      .card h4 { margin: 0 0 .45rem; color: #f2f7ff; }
+      .card p { margin: 0 0 .5rem; color: #c8d8f5; }
+      .card ul { margin: .4rem 0 0 1rem; padding: 0; color: #d2e0f9; }
+      .card li { margin-bottom: .3rem; }
+
+      .banner {
+        background: linear-gradient(90deg, #2d63dc, #5e4ec6, #d66026);
+        border-top: 1px solid rgba(255,255,255,.2);
+        border-bottom: 1px solid rgba(255,255,255,.2);
+      }
+      .banner .container { text-align: center; padding: 2.6rem 0; }
+      .banner h2 { margin: 0; text-transform: uppercase; font-size: clamp(1.7rem, 3.2vw, 2.8rem); }
+      .banner h2 span { color: #ffd49e; }
+      .banner p { max-width: 760px; margin: .5rem auto 1rem; }
+
+      .chips { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+      .chip {
+        border: 1px solid #335f9e;
+        background: rgba(23, 49, 91, .85);
+        color: #dce8fe;
+        border-radius: 999px;
+        padding: .42rem .75rem;
+        text-decoration: none;
+        font-size: .88rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: #081128;
+        color: #b7caea;
+        padding: 1.1rem 0;
+        text-align: center;
+        font-size: .9rem;
+      }
+
+      @media (max-width: 980px) {
+        .topbar { flex-direction: column; align-items: flex-start; }
+        nav ul { justify-content: flex-start; }
+        .cards-3 { grid-template-columns: 1fr; }
+        .cards-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <strong>Handel Corporation SAS</strong>
+          <small>Agentes de carga oficiales de la DIAN · Volumen de Sueños, toneladas de negocios ®</small>
+        </div>
+        <nav aria-label="Menú principal">
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#cotizador">Cotizador</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#documentos">Documentos</a></li>
+            <li><a href="#redes">Redes</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container">
+          <h1>No asumirás que <span>una</span></h1>
+          <p>
+            operación pasada garantiza el éxito de la siguiente. En logística, lo único constante es
+            el cambio… y algún imprevisto creativo.
+          </p>
+          <span class="tagline">COTIZA EN MENOS DE 1 MINUTO</span>
+          <p>
+            “En comercio internacional, la competitividad se calcula. Una herramienta para cotizar su
+            logística y evaluar costos reales marca la diferencia. Lo demás es improvisación.”
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-main" href="#cotizador">REGÍSTRATE · COTIZAR</a>
+            <a class="btn btn-alt" href="#contacto">CONTACTAR</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cotizador">
+        <div class="container">
+          <h2 class="section-title">Los 10 <span>Mandamientos</span> Logísticos</h2>
+          <p class="section-sub">Adaptamos tu contenido al mismo estilo visual oscuro y tecnológico del sitio actual.</p>
+          <div class="panel">
+            <div class="slider-controls">
+              <button id="prev" aria-label="Anterior">‹</button>
+              <button id="next" aria-label="Siguiente">›</button>
+            </div>
+            <div class="slides" id="slides">
+              <article class="slide"><h4>1. Tiempo de tránsito</h4><p>No confiarás únicamente en el tiempo de tránsito de la naviera para prometer fechas de entrega.</p></article>
+              <article class="slide"><h4>2. Operación anterior ≠ próxima</h4><p>No asumirás que una operación pasada garantiza el éxito de la siguiente.</p></article>
+              <article class="slide"><h4>3. Partida arancelaria</h4><p>Validarás la partida arancelaria y sus requisitos antes del embarque.</p></article>
+              <article class="slide"><h4>4. Espacio no utilizado</h4><p>Si tu carga no es remontable, pagarás por el espacio que no utilices.</p></article>
+              <article class="slide"><h4>5. Vigencia de cotizaciones</h4><p>Respetarás la vigencia de tus cotizaciones. Hoy es oportunidad; mañana puede ser sorpresa.</p></article>
+              <article class="slide"><h4>6. Carga peligrosa</h4><p>Si operas con carga peligrosa, duplicarás tus previsiones de tiempo.</p></article>
+              <article class="slide"><h4>7. Puertos colombianos</h4><p>Presupuestarás al menos 10 días de bodegaje y uso de instalaciones.</p></article>
+              <article class="slide"><h4>8. Responsabilidad documental</h4><p>Handel asesora y orienta, pero la responsabilidad documental es del importador/exportador.</p></article>
+              <article class="slide"><h4>9. Licencia en China</h4><p>Verificarás que proveedores en China cuenten con licencia de exportación vigente.</p></article>
+              <article class="slide"><h4>10. Devolución de contenedor</h4><p>La operación finaliza con devolución del contenedor en óptimas condiciones.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <div class="container">
+          <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+          <p class="section-sub">Tecnología + experiencia para optimizar cada movimiento logístico.</p>
+          <div class="cards-3">
+            <article class="card">
+              <h3>Importación y Exportación</h3>
+              <ul>
+                <li>LCL – Carga consolidada.</li>
+                <li>FCL – 20’ ST, 40’ FEU, 40’ HC.</li>
+                <li>FCL especial – Open Top, Flat Rack, 45’.</li>
+                <li>AIR MODE – transporte aéreo urgente.</li>
+                <li>DTA – terrestre internacional (VEN/ECU/PER/CHI).</li>
+                <li>Courier internacional (hasta 50 kg, DDU/DDP).</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Servicios Especializados</h3>
+              <ul>
+                <li>Exportación de vehículos a destinos globales.</li>
+                <li>RO/RO para vehículos y maquinaria autopropulsada.</li>
+                <li>Break Bulk para carga sobredimensionada/proyecto.</li>
+                <li>Gestión DIJIN, consolidación y comercializadora internacional.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Servicios Complementarios en Colombia</h3>
+              <ul>
+                <li>Transporte nacional y urbano (carrier, turbo, tractomula, cama baja).</li>
+                <li>Gestión aduanera y validación arancelaria.</li>
+                <li>Compras en China con oficina en Shenzhen.</li>
+                <li>Asesoría integral en comercio internacional.</li>
+                <li>Seguros de carga puerta a puerta.</li>
+                <li>Transporte OTM y Zona Franca.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="nosotros">
+        <div class="container">
+          <h2 class="section-title">Nosotros</h2>
+          <div class="cards-2">
+            <article class="card">
+              <h4>Nuestra Historia</h4>
+              <p>Handel nació en 2008 como un proyecto universitario orientado a exportaciones entre Colombia y Alemania. Evolucionó hasta consolidarse como Handel Corporation S.A.S. en 2021.</p>
+              <h4>Liderazgo con visión innovadora</h4>
+              <p>Fundada por Julio César Baquero, integra experiencia logística y tecnología (IA), con visión de expansión internacional y objetivo de convertirse en NVOCC y miembro WCA.</p>
+            </article>
+            <article class="card">
+              <h4>¿Por qué elegir Handel?</h4>
+              <p>Porque ofrece soluciones concretas y medibles, cotización ágil y acompañamiento preventivo. Con Handel no solo mueves carga, mueves sueños, proyectos y futuros.</p>
+              <h4>Misión</h4>
+              <p>Capacitarnos, innovar y fortalecer a nuestros clientes con soporte operativo, servicio personalizado y tecnología de vanguardia.</p>
+              <h4>Visión</h4>
+              <p>En 2030 ser el mejor agente de carga NVOCC de Latinoamérica y referente global.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="container cards-2">
+          <article class="card">
+            <h3>Contacto</h3>
+            <p><strong>Bogotá</strong>: Calle 20 No. 82-52, Centro Empresarial Hayuelos oficina 401-402.<br>Tel: (571) 9370735 / 8051133.</p>
+          </article>
+          <article class="card">
+            <h4>Sucursales</h4>
+            <ul>
+              <li>Buenaventura: CRA 5A 5-46 Parte Alta de la Chambita piso 02, Edificio La Fragata.</li>
+              <li>Cartagena: Primera Etapa Nuevo Bosque MZ 28 LT 11. Contacto: Rosalba Aristizábal 318 8023606.</li>
+              <li>Santa Marta: pte · Barranquilla: pdte · Turbo: pdte · Medellín: pte.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="documentos">
+        <div class="container card">
+          <h3>Documentos y Certificaciones</h3>
+          <ul class="chips">
+            <li><span class="chip">COD ACI 1415</span></li>
+            <li><span class="chip">PQRS</span></li>
+            <li><span class="chip">HABEAS DATA</span></li>
+            <li><span class="chip">CODIGO DE ETICA</span></li>
+            <li><span class="chip">MANUAL SAGRILAF BASC</span></li>
+            <li><span class="chip">REGISTRO DE MARCA SIC</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="redes">
+        <div class="container card">
+          <h3>Redes Sociales</h3>
+          <ul class="chips">
+            <li><a class="chip" href="#">Facebook</a></li>
+            <li><a class="chip" href="#">Instagram</a></li>
+            <li><a class="chip" href="#">TikTok</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="blogs">
+        <div class="container card">
+          <h3>Blogs</h3>
+          <p>Espacio abierto para publicar contenido de comercio internacional, tendencias logísticas y actualizaciones normativas.</p>
+        </div>
+      </section>
+
+      <section class="banner">
+        <div class="container">
+          <h2>¿Listo para <span>revolucionar</span> tu logística?</h2>
+          <p>Optimizamos cada operación para que tus tiempos, costos y riesgos estén bajo control.</p>
+          <div class="btn-row" style="justify-content:center;">
+            <a class="btn btn-main" href="#cotizador">COTIZAR AHORA</a>
+            <a class="btn btn-alt" href="#contacto">CONTACTAR</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Handel Corporation SAS · Agentes de carga oficiales de la DIAN.
+    </footer>
+
+    <script>
+      const slides = document.getElementById('slides');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const step = 320;
+
+      prev.addEventListener('click', () => slides.scrollBy({ left: -step, behavior: 'smooth' }));
+      next.addEventListener('click', () => slides.scrollBy({ left: step, behavior: 'smooth' }));
+    </script>
+  </body>
+</html>
